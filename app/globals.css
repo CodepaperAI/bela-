@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Bela brand palette — sampled from belabeautyco.com */
+  --color-cream: #fff7e8;         /* warm off-white background */
+  --color-navajo: #ffdead;        /* signature navajowhite */
+  --color-peach: #face83;          /* warm peach accent */
+  --color-blossom: #ffd797;       /* light peach highlight */
+  --color-blanched: #ffebcd;      /* soft banner */
+  --color-brand: #d8a300;         /* gold/amber accent */
+  --color-brand-ink: #ab9068;     /* muted brown-gold */
+  --color-ink: #161616;           /* near-black text */
+  --color-ink-2: #4a4135;          /* warm brown-black */
+  --color-ink-3: #534a3b;          /* body text warm */
+  --color-slate: #455a64;         /* deep slate accent */
+  --color-slate-2: #4f6672;
+
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-script: var(--font-script), "Dancing Script", cursive;
+
+  --radius-blob: 42% 58% 63% 37% / 46% 44% 56% 54%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink-2);
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background-color: var(--color-navajo);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .script {
+    font-family: var(--font-script);
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .container-bela {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-bela { padding-inline: 2rem; }
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-weight: 600;
+    border-radius: 9999px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 8px 20px -8px rgba(22, 22, 22, 0.35);
+  }
+  .btn-primary:hover {
+    background: var(--color-brand);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 28px -10px rgba(216, 163, 0, 0.5);
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.35rem;
+    background: transparent;
+    color: var(--color-ink);
+    font-weight: 600;
+    border-radius: 9999px;
+    border: 1.5px solid var(--color-ink);
+    transition: all 0.25s ease;
+  }
+  .btn-ghost:hover {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.8rem;
+    background: var(--color-blanched);
+    color: var(--color-ink-2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 9999px;
+    border: 1px solid rgba(216, 163, 0, 0.25);
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(74, 65, 53, 0.06),
+                0 20px 40px -20px rgba(74, 65, 53, 0.15);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.35s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 12px rgba(74, 65, 53, 0.08),
+                0 30px 60px -20px rgba(216, 163, 0, 0.3);
+  }
+
+  /* Confetti / blob decorations */
+  .blob {
+    position: absolute;
+    border-radius: var(--radius-blob);
+    filter: blur(60px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-peach { background: var(--color-peach); }
+  .blob-navajo { background: var(--color-navajo); }
+  .blob-blossom { background: var(--color-blossom); }
+
+  /* Prose overrides for post body */
+  .prose-bela {
+    color: var(--color-ink-3);
+    font-size: 1.075rem;
+    line-height: 1.75;
+  }
+  .prose-bela h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+    color: var(--color-ink);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .prose-bela h3 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--color-ink);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-bela p { margin-block: 1.1rem; }
+  .prose-bela a {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    font-weight: 600;
+  }
+  .prose-bela a:hover { color: var(--color-ink); }
+  .prose-bela ul, .prose-bela ol {
+    padding-left: 1.5rem;
+    margin-block: 1.1rem;
+  }
+  .prose-bela ul { list-style: disc; }
+  .prose-bela ol { list-style: decimal; }
+  .prose-bela li { margin-block: 0.35rem; }
+  .prose-bela blockquote {
+    border-left: 4px solid var(--color-brand);
+    background: var(--color-blanched);
+    padding: 1.25rem 1.5rem;
+    margin-block: 1.5rem;
+    border-radius: 0 16px 16px 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--color-ink-2);
+  }
+  .prose-bela img {
+    border-radius: 20px;
+    margin-block: 2rem;
+    width: 100%;
+    height: auto;
+  }
+  .prose-bela pre {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    padding: 1.25rem;
+    border-radius: 16px;
+    overflow-x: auto;
+    margin-block: 1.5rem;
+  }
+  .prose-bela code {
+    background: var(--color-blanched);
+    padding: 0.15rem 0.4rem;
+    border-radius: 6px;
+    font-size: 0.9em;
+  }
+  .prose-bela pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+  }
+  .prose-bela hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--color-brand-ink) 50%,
+      transparent 100%
+    );
+    margin-block: 2.5rem;
+  }
+}
+
+@keyframes bela-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-14px) rotate(2deg); }
+}
+.animate-float { animation: bela-float 7s ease-in-out infinite; }
+
+@keyframes bela-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: bela-fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
