@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidateTag, revalidatePath } from "next/cache";
+import { updateTag, revalidatePath } from "next/cache";
 
 /**
  * Webhook endpoint for UpliftAI to trigger cache purges when blogs are
@@ -27,8 +27,8 @@ export async function POST(req: Request) {
     slug = body?.slug || url.searchParams.get("slug") || undefined;
   } catch {}
 
-  revalidateTag("blogs");
-  if (slug) revalidateTag(`blog:${slug}`);
+  updateTag("blogs");
+  if (slug) updateTag(`blog:${slug}`);
   revalidatePath("/");
   revalidatePath("/sitemap.xml");
   if (slug) revalidatePath(`/${slug}`);
